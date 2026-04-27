@@ -52,7 +52,7 @@ const PROJECTS = [
         title: "Sobel Filter & Line Buffer 硬體實作", //
         tagline: "基於 SRAM 控制的 512x512 影像邊緣檢測器", //
         description: "使用 Verilog 實作 Sobel 濾波器，包含 $128 \times 32$ SRAM 模組的資料打包與控制邏輯，解決 bit-width 匹配與多 SRAM 串接問題。", //
-        techStack: ["Verilog", "SRAM Control", "VCS", "Verdi"], //
+        tech: ["Verilog", "SRAM Control", "VCS", "Verdi"], //
         github: "https://github.com/jerry/sobel-filter-rtl",
         demo: "#",
         status: "Completed" //
@@ -61,7 +61,7 @@ const PROJECTS = [
         title: "UAV 高空影像去霧研究", //
         tagline: "結合物理模型與深度學習的遙測影像優化", //
         description: "研究高空大氣光對 UAV 影像的影響，對比傳統 Dark Channel Prior 與 DehazeFormer、U-Net 等模型在遙測影像上的去霧表現。", //
-        techStack: ["Python", "PyTorch", "U-Net", "Digital Image Processing"], //
+        tech: ["Python", "PyTorch", "U-Net", "Digital Image Processing"], //
         github: "https://github.com/jerry/uav-dehazing",
         demo: "#",
         status: "In Progress" //
@@ -70,7 +70,7 @@ const PROJECTS = [
         title: "Microchip SAM D21 驅動開發", //
         tagline: "SERCOM 與 SPI 通訊協定配置實作", //
         description: "在 MPLAB 環境下針對 SAMD21G17 進行底層開發，完成 PA16-PA19 等引腳的 SPI 功能配置與除錯。", //
-        techStack: ["C", "MPLAB", "SAM D21", "SPI"], //
+        tech: ["C", "MPLAB", "SAM D21", "SPI"], //
         github: "https://github.com/jerry/samd21-spi-driver",
         demo: "#",
         status: "Completed" //
@@ -82,7 +82,7 @@ const COURSES = [
         name: "數位電路設計",
         semester: "2025 Fall",
         category: "IC Design", //
-        link: "#",
+        link: "https://sea.cc.ntpu.edu.tw/pls/dev_stud/course_query.queryGuide?g_serial=U4343&g_year=114&g_term=2&show_info=part",
         skills: ["Verilog", "RTL Coding", "FSM Design"], //
         description: "掌握從邏輯閘層級到暫存器傳輸層級 (RTL) 的硬體描述技術。"
     },
@@ -132,14 +132,32 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 渲染課程
     const coursesContainer = document.getElementById('courses-container');
-    COURSES.forEach(c => {
-        coursesContainer.innerHTML += `
-            <div class="card">
-                <div class="meta"><span>${c.semester}</span><span>${c.cat}</span></div>
-                <h3>${c.name}</h3>
-                <p class="desc">${c.desc}</p>
-            </div>`;
-    });
+    
+    // 除錯紀錄：如果沒找到容器，會在控制台顯示訊息
+    if (!coursesContainer) {
+        console.error("找不到 id='courses-container' 的元素，請檢查 index.html");
+    } else {
+        // 清空容器（防止重複渲染）
+        coursesContainer.innerHTML = ''; 
+
+        COURSES.forEach(c => {
+            // 處理連結：如果有網址就加超連結，沒有就顯示純文字
+            const titleHtml = (c.link && c.link !== "#") 
+                ? `<a href="${c.link}" target="_blank" style="color: inherit; text-decoration: none;">${c.name} ↗</a>` 
+                : c.name;
+
+            coursesContainer.innerHTML += `
+                <div class="card">
+                    <div class="meta">
+                        <span>${c.semester}</span>
+                        <span>${c.cat}</span>
+                    </div>
+                    <h3>${titleHtml}</h3>
+                    <p class="desc">${c.desc}</p>
+                </div>`;
+        });
+        console.log("Courses 渲染成功！");
+    }
 
     // 原有的 Scroll 邏輯...
 });
